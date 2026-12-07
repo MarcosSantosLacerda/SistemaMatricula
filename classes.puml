@@ -1,0 +1,21 @@
+@startuml
+abstract class Usuario { id; nome; login; senhaHash; getPapel() }
+class Aluno { matricula; cursoId }
+class Professor { departamento }
+class Secretaria { setor }
+class Curso { id; nome; creditos }
+class Semestre { id; rotulo; inicioMatricula; fimMatricula; matriculasEncerradas; periodoAberto(hoje) }
+class Disciplina { id; codigo; nome; creditos; status; MINIMO_ALUNOS=3; MAXIMO_ALUNOS=60; atingiuMinimo(n); atingiuMaximo(n) }
+class Matricula { id; tipo; status; criadaEm }
+interface CobrancaClient { notificarInscricao(aluno, semestre, disciplinas) }
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+Curso "1" o-- "*" Disciplina
+Semestre "1" o-- "*" Disciplina
+Professor "1" -- "*" Disciplina : leciona
+Aluno "1" -- "*" Matricula
+Disciplina "1" -- "*" Matricula
+Aluno "*" -- "1" Curso
+CobrancaClient <|.. LogCobrancaClient
+@enduml

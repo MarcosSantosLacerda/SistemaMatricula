@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+actor Secretaria
+actor Professor
+actor Aluno
+actor "Sistema de Cobranças" as Cobranca <<sistema externo>>
+
+rectangle "Sistema de Matrículas" {
+  usecase "UC01 Autenticar (login)" as UC01
+  usecase "UC02 Gerenciar semestres e período de matrículas" as UC02
+  usecase "UC03 Gerenciar cursos" as UC03
+  usecase "UC04 Gerenciar disciplinas (currículo)" as UC04
+  usecase "UC05 Cadastrar professores" as UC05
+  usecase "UC06 Cadastrar alunos" as UC06
+  usecase "UC07 Encerrar período de matrículas" as UC07
+  usecase "Avaliar disciplinas (mín. 3 alunos)" as UC07a
+  usecase "UC08 Matricular-se em disciplina" as UC08
+  usecase "UC09 Cancelar matrícula" as UC09
+  usecase "UC10 Consultar disciplinas do semestre" as UC10
+  usecase "UC11 Confirmar inscrição do semestre" as UC11
+  usecase "UC12 Consultar alunos de uma disciplina" as UC12
+}
+
+Secretaria --> UC02
+Secretaria --> UC03
+Secretaria --> UC04
+Secretaria --> UC05
+Secretaria --> UC06
+Secretaria --> UC07
+Secretaria --> UC12
+Professor --> UC12
+Aluno --> UC08
+Aluno --> UC09
+Aluno --> UC10
+Aluno --> UC11
+UC11 --> Cobranca : notifica
+UC07 ..> UC07a : <<include>>
+UC02 ..> UC01 : <<include>>
+UC08 ..> UC01 : <<include>>
+UC12 ..> UC01 : <<include>>
+@enduml
